@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying FGM-Depth manuscript."
+title: "Foreground-guided cross-scale grouped-query attention for self-supervised monocular depth estimation"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Tianhong
+  - family-names: Guo
+    given-names: Qingbei
+  - family-names: Zhang
+    given-names: Wenxin

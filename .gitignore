@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+
+# Environments and local settings
+.venv/
+venv/
+.env
+.env.*
+*.local.yaml
+
+# Data and generated pseudo-labels
+data/
+
+# Training outputs
+checkpoints/
+runs/
+outputs/
+logs/
+*.pth
+*.pt
+*.ckpt
+*.log
+
+# Editors / operating systems
+.DS_Store
+.idea/
+.vscode/
+
+# Third-party baseline repositories and local split files
+external/
+splits/kitti/*.txt
+*.zip
+*.tar.gz
+
+# Local verification, exported weights, and binary predictions
+reproduction/
+weights/
+*.pth.tar
+*.safetensors
+*.npy
+*.npz
+*.tfevents.*
+.ipynb_checkpoints/
+*.pem
+*.key
