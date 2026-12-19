@@ -8,6 +8,12 @@ FGM-Depth is a self-supervised monocular depth-estimation framework designed to 
 
 ## Method overview
 
+<p align="center">
+  <img src="assets/architecture.png" alt="FGM-Depth overall architecture" width="100%">
+</p>
+
+*Figure 1. Overall architecture of FGM-Depth (from the paper).*
+
 The model consists of four main components:
 
 1. **ResNet encoder** extracts multi-scale image features.
@@ -19,10 +25,19 @@ The proposed foreground-only bias adds a positive bias to foreground--foreground
 
 During self-supervised training, a pose network estimates relative camera motion and differentiable view synthesis provides photometric supervision. At inference, only a single RGB image and the depth network are required.
 
+### FG-MGQA architecture
+
+<p align="center">
+  <img src="assets/fg-mgqa.png" alt="FG-MGQA architecture" width="100%">
+</p>
+
+*Figure 2. Detailed architecture of FG-MGQA (from the paper).*
+
 ## Repository layout
 
 ```text
 FGM-Depth/
+├── assets/                    # Paper figures
 ├── configs/
 │   ├── kitti/                 # Main and high-resolution training settings
 │   └── ablations/             # Attention and foreground-prior ablations
@@ -201,6 +216,14 @@ The manuscript reports the following full-model values (Tables 3–7). The compl
 | Cityscapes (zero-shot) | Full image | 0.156 | 9.073 | 0.765 |
 | Cityscapes (zero-shot) | Foreground boundary | 0.229 | 12.775 | 0.591 |
 | Cityscapes (zero-shot) | Foreground | 0.173 | 8.447 | 0.729 |
+
+## Qualitative results on KITTI
+
+<p align="center">
+  <img src="assets/qualitative-kitti.png" alt="KITTI qualitative comparison" width="100%">
+</p>
+
+*Figure 3. Qualitative comparison on KITTI: input, Monodepth2, Lite-Mono and FGM-Depth (from the paper).*
 
 ## Paper and citation
 

@@ -8,6 +8,12 @@
 
 ## 方法概述
 
+<p align="center">
+  <img src="assets/architecture.png" alt="FGM-Depth overall architecture" width="100%">
+</p>
+
+*图 1. FGM-Depth 整体网络架构（论文原图）。*
+
 1. **多尺度编码器：** ResNet-50 提取从 1/2 至 1/32 输入分辨率的特征。
 2. **自生成前景先验（SGFP）：** 以 x4 为输入，通过轻量预测头获得前景概率。训练期间使用离线 Mask R-CNN 伪掩码监督，预测概率经阈值 0.5 二值化并停止梯度。
 3. **前景引导跨尺度记忆分组查询注意力（FG-MGQA）：** 从 x5 构建 Query，将 x5 和对齐后的 x4 构建共享 Key/Value 记忆；默认 8 个 Query 头、2 个 KV 头、6 个 Transformer Block、特征维度 256。
@@ -15,10 +21,19 @@
 
 训练期间利用 PoseNet 和可微视图合成构建光度监督，结合平滑损失及前景辅助损失。前两轮不启用前景注意力偏置，从第 3 轮启用。推理时只需要单张 RGB 图像，不需要源帧、PoseNet 或外部分割网络。
 
+### FG-MGQA 核心模块
+
+<p align="center">
+  <img src="assets/fg-mgqa.png" alt="FG-MGQA architecture" width="100%">
+</p>
+
+*图 2. FG-MGQA 核心模块结构（论文原图）。*
+
 ## 仓库结构
 
 ```text
 FGM-Depth/
+├── assets/                    # 论文原图
 ├── configs/             # 两种主模型与五种消融配置
 ├── datasets/            # KITTI 训练数据集
 ├── losses/              # 自监督损失
@@ -191,6 +206,14 @@ python scripts/compare_mha_gqa_efficiency.py \
 ### 定性对比（Figure 3）
 
 通过 `scripts/infer_sota_baselines.py` 使用 Monodepth2、Lite-Mono 官方模型，通过 `scripts/visualize_figure3.py` 生成 Input / Monodepth2 / Lite-Mono / FGM-Depth 四列图。需要指定实际样本索引，原图索引和精确可视化设置不在源码包内。使用示例见 [PAPER_EXPERIMENTS.md](PAPER_EXPERIMENTS.md)。
+
+## KITTI 深度估计可视化
+
+<p align="center">
+  <img src="assets/qualitative-kitti.png" alt="KITTI qualitative comparison" width="100%">
+</p>
+
+*图 3. KITTI 定性对比：输入图像、Monodepth2、Lite-Mono 和 FGM-Depth（论文原图）。*
 
 ## 论文报告结果
 
